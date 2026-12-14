@@ -45,6 +45,19 @@ install -m 755 target/release/jkanime ~/.local/bin/jkanime
 
 El perfil `release` usa `opt-level = "z"`, `lto = true`, `codegen-units = 1`, `strip = true` y `panic = "abort"` para reducir tamaño y consumo.
 
+## Releases y compilaciones en la nube
+
+El proyecto también se compila en GitHub Actions y se publica en [Releases](https://github.com/k4wai1/jkanime-scrapper/releases) como tarballs con su `SHA256`. Repositorio: <https://github.com/k4wai1/jkanime-scrapper>.
+
+| Plataforma | Target | Método |
+|------------|--------|--------|
+| `debian-x86_64` | `x86_64-unknown-linux-gnu` | Nativo (glibc) |
+| `debian-aarch64` | `aarch64-unknown-linux-gnu` | Cross (glibc) |
+| `alpine-x86_64` | `x86_64-unknown-linux-musl` | Nativo (musl estático) |
+| `alpine-aarch64` | `aarch64-unknown-linux-musl` | Cross (musl estático) |
+
+Verifica la descarga con `sha256sum -c jkanime-<tag>-<plataforma>-<arch>.tar.gz.sha256`. Detalle de disparadores, contenidos, `workflow_dispatch` y etiquetado en [`docs/RELEASES.md`](docs/RELEASES.md).
+
 ## Subcomandos
 
 | Subcomando | Descripción | Opciones |

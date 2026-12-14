@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes de este proyecto se documentan aquí. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado [SemVer](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Added
+
+- Workflow `.github/workflows/release.yml` (matriz Debian/Alpine x86_64 y aarch64 en paralelo, tarballs + SHA256 + GitHub Release en tags `v*`).
+- `docs/RELEASES.md`.
+
 ## [0.4.0] — 2026-12-14
 
 Cambio de rumbo: se elimina la reencodificación y se apuesta por descarga paralela y metadatos reales.
