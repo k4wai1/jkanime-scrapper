@@ -359,6 +359,13 @@ pub fn parse_info(html: &str, page_url: &str) -> Result<AnimeInfo, Error> {
         info.title = text_of(&title);
     }
     if info.title.is_empty() {
+        if let Ok(sel) = selector("h1.anime-title") {
+            if let Some(title) = doc.select(&sel).next() {
+                info.title = text_of(&title);
+            }
+        }
+    }
+    if info.title.is_empty() {
         return Err(Error::NotFound(format!(
             "ficha de anime en {page_url} (¿slug incorrecto?)"
         )));
@@ -369,6 +376,15 @@ pub fn parse_info(html: &str, page_url: &str) -> Result<AnimeInfo, Error> {
         .next()
         .map(|e| normalize(&e.text().collect::<Vec<_>>().join(" ")))
         .filter(|t| !t.is_empty());
+    if info.synopsis.is_none() {
+        if let Ok(sel) = selector("p.anime-synopsis") {
+            info.synopsis = doc
+                .select(&sel)
+                .next()
+                .map(|e| normalize(&e.text().collect::<Vec<_>>().join(" ")))
+                .filter(|t| !t.is_empty());
+        }
+    }
 
     info.image = doc
         .select(&selector(".anime_pic img")?)
